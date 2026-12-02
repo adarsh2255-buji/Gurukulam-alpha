@@ -4,206 +4,376 @@ export type Json =
   | boolean
   | null
   | { [key: string]: Json | undefined }
-  | Json[];
+  | Json[]
 
 export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "17.1";
-  };
+    PostgrestVersion: "17.1"
+  }
   public: {
     Tables: {
+      admins: {
+        Row: {
+          created_at: string
+          email: string
+          full_name: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          full_name?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          full_name?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       exam_marks: {
         Row: {
-          created_at: string;
-          exam_id: string;
-          graded_by: string;
-          id: string;
-          marks_obtained: number;
-          remarks: string | null;
-          student_id: string;
-          subject_id: string;
-          updated_at: string;
-        };
+          created_at: string
+          exam_id: string
+          graded_by: string
+          id: string
+          is_draft: boolean
+          marks_obtained: number | null
+          participant_id: string | null
+          remarks: string | null
+          student_id: string
+          subject_id: string | null
+          updated_at: string
+        }
+        ComputedFields: never
         Insert: {
-          created_at?: string;
-          exam_id: string;
-          graded_by?: string;
-          id?: string;
-          marks_obtained: number;
-          remarks?: string | null;
-          student_id: string;
-          subject_id: string;
-          updated_at?: string;
-        };
+          created_at?: string
+          exam_id: string
+          graded_by?: string
+          id?: string
+          is_draft?: boolean
+          marks_obtained?: number | null
+          participant_id?: string | null
+          remarks?: string | null
+          student_id: string
+          subject_id?: string | null
+          updated_at?: string
+        }
         Update: {
-          created_at?: string;
-          exam_id?: string;
-          graded_by?: string;
-          id?: string;
-          marks_obtained?: number;
-          remarks?: string | null;
-          student_id?: string;
-          subject_id?: string;
-          updated_at?: string;
-        };
+          created_at?: string
+          exam_id?: string
+          graded_by?: string
+          id?: string
+          is_draft?: boolean
+          marks_obtained?: number | null
+          participant_id?: string | null
+          remarks?: string | null
+          student_id?: string
+          subject_id?: string | null
+          updated_at?: string
+        }
         Relationships: [
           {
-            foreignKeyName: "exam_marks_exam_id_fkey";
-            columns: ["exam_id"];
-            isOneToOne: false;
-            referencedRelation: "exams";
-            referencedColumns: ["id"];
+            foreignKeyName: "exam_marks_exam_id_fkey"
+            columns: ["exam_id"]
+            isOneToOne: false
+            referencedRelation: "exams"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "exam_marks_student_id_fkey";
-            columns: ["student_id"];
-            isOneToOne: false;
-            referencedRelation: "students";
-            referencedColumns: ["id"];
+            foreignKeyName: "exam_marks_participant_id_fkey"
+            columns: ["participant_id"]
+            isOneToOne: false
+            referencedRelation: "exam_participants"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "exam_marks_subject_id_fkey";
-            columns: ["subject_id"];
-            isOneToOne: false;
-            referencedRelation: "subjects";
-            referencedColumns: ["id"];
+            foreignKeyName: "exam_marks_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
           },
-        ];
-      };
+          {
+            foreignKeyName: "exam_marks_subject_id_fkey"
+            columns: ["subject_id"]
+            isOneToOne: false
+            referencedRelation: "subjects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      exam_participants: {
+        Row: {
+          assigned_at: string
+          assigned_by: string | null
+          attendance_marked_at: string | null
+          attendance_marked_by: string | null
+          exam_id: string
+          id: string
+          participation_status: string
+          student_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          assigned_at?: string
+          assigned_by?: string | null
+          attendance_marked_at?: string | null
+          attendance_marked_by?: string | null
+          exam_id: string
+          id?: string
+          participation_status?: string
+          student_id: string
+        }
+        Update: {
+          assigned_at?: string
+          assigned_by?: string | null
+          attendance_marked_at?: string | null
+          attendance_marked_by?: string | null
+          exam_id?: string
+          id?: string
+          participation_status?: string
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exam_participants_exam_id_fkey"
+            columns: ["exam_id"]
+            isOneToOne: false
+            referencedRelation: "exams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exam_participants_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       exams: {
         Row: {
-          academic_year: string | null;
-          created_at: string;
-          created_by: string;
-          exam_date: string | null;
-          id: string;
-          term: string | null;
-          title: string;
-        };
+          academic_year: string | null
+          chapter: string | null
+          created_at: string
+          created_by: string
+          duration_minutes: number
+          exam_date: string
+          id: string
+          instructions: string | null
+          pass_marks: number
+          start_time: string
+          status: string
+          subject: string
+          term: string | null
+          title: string
+          topics: string | null
+          total_marks: number
+          updated_at: string
+        }
+        ComputedFields: never
         Insert: {
-          academic_year?: string | null;
-          created_at?: string;
-          created_by?: string;
-          exam_date?: string | null;
-          id?: string;
-          term?: string | null;
-          title: string;
-        };
+          academic_year?: string | null
+          chapter?: string | null
+          created_at?: string
+          created_by?: string
+          duration_minutes: number
+          exam_date: string
+          id?: string
+          instructions?: string | null
+          pass_marks: number
+          start_time: string
+          status?: string
+          subject: string
+          term?: string | null
+          title: string
+          topics?: string | null
+          total_marks: number
+          updated_at?: string
+        }
         Update: {
-          academic_year?: string | null;
-          created_at?: string;
-          created_by?: string;
-          exam_date?: string | null;
-          id?: string;
-          term?: string | null;
-          title?: string;
-        };
-        Relationships: [];
-      };
+          academic_year?: string | null
+          chapter?: string | null
+          created_at?: string
+          created_by?: string
+          duration_minutes?: number
+          exam_date?: string
+          id?: string
+          instructions?: string | null
+          pass_marks?: number
+          start_time?: string
+          status?: string
+          subject?: string
+          term?: string | null
+          title?: string
+          topics?: string | null
+          total_marks?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       students: {
         Row: {
-          created_at: string;
-          created_by: string;
-          email: string | null;
-          full_name: string;
-          grade_level: string | null;
-          id: string;
-          student_code: string;
-          updated_at: string;
-        };
+          approval_status: string
+          approved_at: string | null
+          approved_by: string | null
+          created_at: string
+          created_by: string | null
+          date_of_birth: string
+          email: string | null
+          full_name: string
+          grade_level: string | null
+          id: string
+          is_active: boolean
+          student_code: string
+          updated_at: string
+        }
+        ComputedFields: never
         Insert: {
-          created_at?: string;
-          created_by?: string;
-          email?: string | null;
-          full_name: string;
-          grade_level?: string | null;
-          id?: string;
-          student_code: string;
-          updated_at?: string;
-        };
+          approval_status?: string
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          date_of_birth: string
+          email?: string | null
+          full_name: string
+          grade_level?: string | null
+          id?: string
+          is_active?: boolean
+          student_code: string
+          updated_at?: string
+        }
         Update: {
-          created_at?: string;
-          created_by?: string;
-          email?: string | null;
-          full_name?: string;
-          grade_level?: string | null;
-          id?: string;
-          student_code?: string;
-          updated_at?: string;
-        };
-        Relationships: [];
-      };
+          approval_status?: string
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          date_of_birth?: string
+          email?: string | null
+          full_name?: string
+          grade_level?: string | null
+          id?: string
+          is_active?: boolean
+          student_code?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       subjects: {
         Row: {
-          code: string;
-          created_at: string;
-          created_by: string;
-          id: string;
-          max_marks: number;
-          name: string;
-          pass_marks: number;
-        };
+          code: string
+          created_at: string
+          created_by: string
+          id: string
+          max_marks: number
+          name: string
+          pass_marks: number
+        }
+        ComputedFields: never
         Insert: {
-          code: string;
-          created_at?: string;
-          created_by?: string;
-          id?: string;
-          max_marks?: number;
-          name: string;
-          pass_marks?: number;
-        };
+          code: string
+          created_at?: string
+          created_by?: string
+          id?: string
+          max_marks?: number
+          name: string
+          pass_marks?: number
+        }
         Update: {
-          code?: string;
-          created_at?: string;
-          created_by?: string;
-          id?: string;
-          max_marks?: number;
-          name?: string;
-          pass_marks?: number;
-        };
-        Relationships: [];
-      };
-    };
+          code?: string
+          created_at?: string
+          created_by?: string
+          id?: string
+          max_marks?: number
+          name?: string
+          pass_marks?: number
+        }
+        Relationships: []
+      }
+    }
     Views: {
-      [_ in never]: never;
-    };
+      [_ in never]: never
+    }
     Functions: {
-      [_ in never]: never;
-    };
+      create_exam_with_participants: {
+        Args: {
+          p_chapter?: string
+          p_duration_minutes: number
+          p_exam_date: string
+          p_instructions?: string
+          p_pass_marks: number
+          p_start_time: string
+          p_status?: string
+          p_student_ids?: string[]
+          p_subject: string
+          p_title: string
+          p_topics?: string
+          p_total_marks: number
+        }
+        Returns: string
+      }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      register_student: {
+        Args: { p_date_of_birth: string; p_full_name: string }
+        Returns: {
+          approval_status: string
+          created_at: string
+          date_of_birth: string
+          full_name: string
+          id: string
+          student_code: string
+        }[]
+      }
+      student_login: {
+        Args: { p_date_of_birth: string; p_student_code: string }
+        Returns: {
+          approval_status: string
+          approved_at: string
+          date_of_birth: string
+          found: boolean
+          full_name: string
+          id: string
+          student_code: string
+        }[]
+      }
+    }
     Enums: {
-      [_ in never]: never;
-    };
+      [_ in never]: never
+    }
     CompositeTypes: {
-      [_ in never]: never;
-    };
-  };
-};
+      [_ in never]: never
+    }
+  }
+}
 
-type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">;
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
 
-type DefaultSchema = DatabaseWithoutInternals[Extract<
-  keyof Database,
-  "public"
->];
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
 
 export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals;
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
+  schema: keyof DatabaseWithoutInternals
 }
   ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
       DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
-      Row: infer R;
+      Row: infer R
     }
     ? R
     : never
@@ -211,98 +381,98 @@ export type Tables<
         DefaultSchema["Views"])
     ? (DefaultSchema["Tables"] &
         DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
-        Row: infer R;
+        Row: infer R
       }
       ? R
       : never
-    : never;
+    : never
 
 export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals;
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
+  schema: keyof DatabaseWithoutInternals
 }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
-      Insert: infer I;
+      Insert: infer I
     }
     ? I
     : never
   : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
     ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
-        Insert: infer I;
+        Insert: infer I
       }
       ? I
       : never
-    : never;
+    : never
 
 export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals;
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
+  schema: keyof DatabaseWithoutInternals
 }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
-      Update: infer U;
+      Update: infer U
     }
     ? U
     : never
   : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
     ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
-        Update: infer U;
+        Update: infer U
       }
       ? U
       : never
-    : never;
+    : never
 
 export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals;
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
+  schema: keyof DatabaseWithoutInternals
 }
   ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
   : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
     ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
-    : never;
+    : never
 
 export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals;
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
+  schema: keyof DatabaseWithoutInternals
 }
   ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
   : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
     ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
-    : never;
+    : never
 
 export const Constants = {
   public: {
     Enums: {},
   },
-} as const;
+} as const
