@@ -67,7 +67,7 @@ export function AdminExamList({ exams }: { exams: AdminExamListItem[] }) {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search exam, subject, chapter..."
-          className="min-h-[44px] w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-indigo-600 focus:outline-none sm:w-72 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+          className="min-h-[44px] w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-base text-zinc-900 placeholder:text-zinc-400 focus:border-[#A90011] focus:outline-none sm:w-72 sm:text-sm"
         />
       </div>
 
@@ -81,7 +81,7 @@ export function AdminExamList({ exams }: { exams: AdminExamListItem[] }) {
           </p>
           <Link
             href="/admin/exams/new"
-            className="mt-5 inline-flex min-h-[44px] items-center rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-700"
+            className="mt-5 inline-flex min-h-[44px] items-center rounded-xl bg-[#A90011] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#8A000E]"
           >
             + Create Examination
           </Link>
@@ -95,7 +95,7 @@ export function AdminExamList({ exams }: { exams: AdminExamListItem[] }) {
           {filtered.map((exam) => (
             <div
               key={exam.id}
-              className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm transition-colors hover:border-indigo-200 sm:p-5 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-indigo-900"
+              className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm transition-colors hover:border-[#F2C6CB] sm:p-5"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0 space-y-1">
@@ -148,7 +148,7 @@ export function AdminExamList({ exams }: { exams: AdminExamListItem[] }) {
                 </Link>
                 <Link
                   href={`/admin/exams/${exam.id}/marks`}
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-indigo-600 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-700 sm:px-4"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#A90011] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#8A000E] sm:px-4"
                 >
                   Marks Entry
                 </Link>

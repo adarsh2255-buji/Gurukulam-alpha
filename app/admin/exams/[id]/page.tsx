@@ -101,7 +101,7 @@ async function ExamDetailContent({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/admin/exams"
-          className="inline-flex min-h-[44px] items-center text-sm font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
+          className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#A90011] hover:text-[#8A000E]"
         >
           ← Back to Examinations
         </Link>
@@ -130,7 +130,7 @@ async function ExamDetailContent({
         </Link>
         <Link
           href={`/admin/exams/${exam.id}/marks`}
-          className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-700"
+          className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[#A90011] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#8A000E]"
         >
           Enter Marks
         </Link>

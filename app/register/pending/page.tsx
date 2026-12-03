@@ -47,11 +47,11 @@ async function PendingApprovalCard({
         </span>
       </div>
 
-      <div className="mt-6 rounded-xl border border-indigo-200 bg-indigo-50/70 p-6 text-center dark:border-indigo-900 dark:bg-indigo-950/40">
-        <p className="text-xs font-medium uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+      <div className="mt-6 rounded-xl border border-[#F2C6CB] bg-[#FDF2F3] p-6 text-center">
+        <p className="text-xs font-medium uppercase tracking-wider text-[#A90011]">
           Your Registration Number
         </p>
-        <p className="mt-2 font-mono text-4xl font-bold tracking-widest text-indigo-950 dark:text-indigo-100">
+        <p className="mt-2 font-mono text-4xl font-bold tracking-widest text-[#7A000C]">
           {displayCode}
         </p>
         <div className="mt-4 flex justify-center">
@@ -107,7 +107,7 @@ async function PendingApprovalCard({
           </Link>
           <Link
             href={`/student/login?reg=${encodeURIComponent(displayCode)}`}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-indigo-700"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#A90011] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#8A000E]"
           >
             Student Login →
           </Link>

@@ -10,7 +10,7 @@ export default function Home() {
       <main className="mx-auto grid w-full max-w-5xl gap-6 px-4 py-6 sm:px-6 md:grid-cols-5 md:gap-8 md:py-12">
         <section className="order-2 space-y-6 md:order-1 md:col-span-2">
           <div className="space-y-3">
-            <span className="inline-block rounded-full bg-indigo-100 px-3 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+            <span className="inline-block rounded-full border border-[#F2C6CB] bg-[#FDF2F3] px-3 py-1 text-xs font-semibold text-[#A90011]">
               Student Admission & Exam Portal
             </span>
             <h1 className="text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
@@ -29,7 +29,7 @@ export default function Home() {
 
           <ol className="space-y-3 rounded-xl border border-zinc-200 bg-white p-5 text-sm dark:border-zinc-800 dark:bg-zinc-900">
             <li className="flex gap-3">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-xs font-semibold text-white">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#A90011] text-xs font-semibold text-white">
                 1
               </span>
               <span className="text-zinc-700 dark:text-zinc-300">
@@ -37,7 +37,7 @@ export default function Home() {
               </span>
             </li>
             <li className="flex gap-3">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-xs font-semibold text-white">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#A90011] text-xs font-semibold text-white">
                 2
               </span>
               <span className="text-zinc-700 dark:text-zinc-300">
@@ -47,14 +47,14 @@ export default function Home() {
               </span>
             </li>
             <li className="flex gap-3">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-xs font-semibold text-white">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#A90011] text-xs font-semibold text-white">
                 3
               </span>
               <span className="text-zinc-700 dark:text-zinc-300">
                 Wait for admin approval, then sign in via{" "}
                 <Link
                   href="/student/login"
-                  className="font-medium text-indigo-600 underline-offset-2 hover:underline dark:text-indigo-400"
+                  className="font-medium text-[#A90011] underline-offset-2 hover:underline"
                 >
                   Student Login
                 </Link>
@@ -81,7 +81,7 @@ export default function Home() {
               <span>Already approved?</span>
               <Link
                 href="/student/login"
-                className="font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
+                className="font-semibold text-[#A90011] hover:text-[#8A000E]"
               >
                 Go to Student Login →
               </Link>

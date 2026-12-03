@@ -14,7 +14,7 @@ async function StudentDashboardContent() {
     <div className="mx-auto w-full max-w-4xl space-y-6">
       <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
         <div className="flex items-center gap-3">
-          <span className="rounded-md bg-indigo-100 px-2.5 py-1 font-mono text-sm font-bold text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">
+          <span className="rounded-md border border-[#F2C6CB] bg-[#FDF2F3] px-2.5 py-1 font-mono text-sm font-bold text-[#A90011]">
             {student.student_code}
           </span>
           <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">

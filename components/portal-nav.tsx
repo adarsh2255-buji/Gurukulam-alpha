@@ -22,8 +22,8 @@ export function PortalNav(props: PortalNavProps) {
 
   const linkClass = (isActive: boolean) =>
     isActive
-      ? "inline-flex min-h-[44px] items-center rounded-xl bg-indigo-600 px-3.5 py-2 text-sm font-semibold text-white"
-      : "inline-flex min-h-[44px] items-center rounded-xl px-3.5 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white";
+      ? "inline-flex min-h-[44px] items-center rounded-xl bg-white px-3.5 py-2 text-sm font-semibold text-[#A90011] shadow-sm"
+      : "inline-flex min-h-[44px] items-center rounded-xl px-3.5 py-2 text-sm font-medium text-white/90 transition-colors hover:bg-white/15 hover:text-white";
 
   const brandHref =
     mode === "admin"
@@ -41,19 +41,20 @@ export function PortalNav(props: PortalNavProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-zinc-200 bg-white/95 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/95">
+      <header className="sticky top-0 z-30 border-b border-[#8A000E] bg-[#A90011] text-white shadow-sm">
         <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <Link href={brandHref} className="flex min-h-[44px] items-center gap-2.5">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white">
+          <Link
+            href={brandHref}
+            className="flex min-h-[44px] items-center gap-2.5"
+          >
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-sm font-bold text-[#A90011] shadow-sm">
               G
             </span>
             <div>
-              <p className="text-base font-semibold leading-tight tracking-tight text-zinc-950 dark:text-zinc-50">
+              <p className="text-base font-semibold leading-tight tracking-tight text-white">
                 Gurukulam
               </p>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                {subtitle}
-              </p>
+              <p className="text-xs text-white/80">{subtitle}</p>
             </div>
           </Link>
 
@@ -61,7 +62,7 @@ export function PortalNav(props: PortalNavProps) {
             <>
               <Link
                 href="/admin/exams/new"
-                className="inline-flex min-h-[44px] items-center rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-700 md:hidden"
+                className="inline-flex min-h-[44px] items-center rounded-xl bg-white px-3.5 py-2 text-xs font-semibold text-[#A90011] shadow-sm transition-colors hover:bg-[#FDF2F3] md:hidden"
               >
                 + New Exam
               </Link>
@@ -91,7 +92,7 @@ export function PortalNav(props: PortalNavProps) {
                 <form action={adminLogoutAction}>
                   <button
                     type="submit"
-                    className="ml-1 inline-flex min-h-[44px] items-center rounded-xl border border-zinc-300 px-3.5 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                    className="ml-1 inline-flex min-h-[44px] items-center rounded-xl border border-white/35 px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-white/15"
                   >
                     Sign Out
                   </button>
@@ -109,7 +110,7 @@ export function PortalNav(props: PortalNavProps) {
               <form action={studentLogoutAction}>
                 <button
                   type="submit"
-                  className="inline-flex min-h-[44px] items-center rounded-xl border border-zinc-300 px-3.5 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                  className="inline-flex min-h-[44px] items-center rounded-xl border border-white/35 px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-white/15"
                 >
                   Sign Out
                 </button>
@@ -137,17 +138,20 @@ export function PortalNav(props: PortalNavProps) {
       {mode === "admin" ? (
         <nav
           aria-label="Admin mobile navigation"
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-zinc-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden dark:border-zinc-800 dark:bg-zinc-950/95"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-zinc-200 bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(0,0,0,0.06)] md:hidden"
         >
           <div className="grid grid-cols-4">
             <Link
               href="/admin"
-              className={`flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] font-semibold transition-colors ${
+              className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] font-semibold transition-colors ${
                 active === "home"
-                  ? "text-indigo-600 dark:text-indigo-400"
-                  : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                  ? "bg-[#FDF2F3] text-[#A90011]"
+                  : "text-zinc-500 hover:text-zinc-900"
               }`}
             >
+              {active === "home" ? (
+                <span className="absolute inset-x-4 top-0 h-0.5 rounded-full bg-[#A90011]" />
+              ) : null}
               <svg
                 className="h-5 w-5"
                 viewBox="0 0 24 24"
@@ -167,12 +171,15 @@ export function PortalNav(props: PortalNavProps) {
 
             <Link
               href="/admin/exams"
-              className={`flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] font-semibold transition-colors ${
+              className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] font-semibold transition-colors ${
                 active === "exams"
-                  ? "text-indigo-600 dark:text-indigo-400"
-                  : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                  ? "bg-[#FDF2F3] text-[#A90011]"
+                  : "text-zinc-500 hover:text-zinc-900"
               }`}
             >
+              {active === "exams" ? (
+                <span className="absolute inset-x-4 top-0 h-0.5 rounded-full bg-[#A90011]" />
+              ) : null}
               <svg
                 className="h-5 w-5"
                 viewBox="0 0 24 24"
@@ -192,12 +199,15 @@ export function PortalNav(props: PortalNavProps) {
 
             <Link
               href="/admin/students"
-              className={`flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] font-semibold transition-colors ${
+              className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] font-semibold transition-colors ${
                 active === "students"
-                  ? "text-indigo-600 dark:text-indigo-400"
-                  : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                  ? "bg-[#FDF2F3] text-[#A90011]"
+                  : "text-zinc-500 hover:text-zinc-900"
               }`}
             >
+              {active === "students" ? (
+                <span className="absolute inset-x-4 top-0 h-0.5 rounded-full bg-[#A90011]" />
+              ) : null}
               <svg
                 className="h-5 w-5"
                 viewBox="0 0 24 24"
@@ -217,12 +227,15 @@ export function PortalNav(props: PortalNavProps) {
 
             <Link
               href="/admin/more"
-              className={`flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] font-semibold transition-colors ${
+              className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] font-semibold transition-colors ${
                 active === "more"
-                  ? "text-indigo-600 dark:text-indigo-400"
-                  : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                  ? "bg-[#FDF2F3] text-[#A90011]"
+                  : "text-zinc-500 hover:text-zinc-900"
               }`}
             >
+              {active === "more" ? (
+                <span className="absolute inset-x-4 top-0 h-0.5 rounded-full bg-[#A90011]" />
+              ) : null}
               <svg
                 className="h-5 w-5"
                 viewBox="0 0 24 24"

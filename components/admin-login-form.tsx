@@ -27,14 +27,14 @@ export function AdminLoginForm() {
           required
           autoComplete="email"
           placeholder="admin@gurukulam.edu"
-          className="mt-1.5 min-h-[48px] w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-base text-zinc-900 placeholder:text-zinc-400 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 sm:text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+          className="mt-1.5 min-h-[48px] w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-base text-zinc-900 placeholder:text-zinc-400 focus:border-[#A90011] focus:outline-none focus:ring-2 focus:ring-[#A90011]/20 sm:text-sm"
         />
       </div>
 
       <div>
         <label
           htmlFor="password"
-          className="block text-sm font-medium text-zinc-800 dark:text-zinc-200"
+          className="block text-sm font-medium text-zinc-800"
         >
           Password
         </label>
@@ -45,14 +45,14 @@ export function AdminLoginForm() {
           required
           autoComplete="current-password"
           placeholder="Enter your password"
-          className="mt-1.5 min-h-[48px] w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-base text-zinc-900 placeholder:text-zinc-400 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20 sm:text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+          className="mt-1.5 min-h-[48px] w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-base text-zinc-900 placeholder:text-zinc-400 focus:border-[#A90011] focus:outline-none focus:ring-2 focus:ring-[#A90011]/20 sm:text-sm"
         />
       </div>
 
       {state.error ? (
         <div
           role="alert"
-          className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700 dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-300"
+          className="rounded-xl border border-[#F2C6CB] bg-[#FDF2F3] px-3.5 py-2.5 text-sm text-[#A90011]"
         >
           {state.error}
         </div>
@@ -61,7 +61,7 @@ export function AdminLoginForm() {
       <button
         type="submit"
         disabled={isPending}
-        className="min-h-[48px] w-full rounded-xl bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-indigo-600 dark:hover:bg-indigo-700"
+        className="min-h-[48px] w-full rounded-xl bg-[#A90011] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#8A000E] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isPending ? "Signing In..." : "Sign In to Admin Panel"}
       </button>

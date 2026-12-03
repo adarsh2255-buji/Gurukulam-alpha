@@ -15,17 +15,17 @@ export function isExamStatus(value: string): value is ExamStatus {
 export function getExamStatusBadgeClass(status: string): string {
   switch (status) {
     case "Scheduled":
-      return "bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300";
+      return "bg-[#FDF2F3] text-[#A90011] border border-[#F2C6CB]";
     case "Ongoing":
-      return "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300";
+      return "bg-amber-100 text-amber-800";
     case "Completed":
-      return "bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300";
+      return "bg-zinc-100 text-zinc-800";
     case "Results Published":
-      return "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300";
+      return "bg-emerald-100 text-emerald-800";
     case "Cancelled":
-      return "bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300";
+      return "bg-red-100 text-[#A90011]";
     default:
-      return "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300";
+      return "bg-zinc-100 text-zinc-700";
   }
 }
 

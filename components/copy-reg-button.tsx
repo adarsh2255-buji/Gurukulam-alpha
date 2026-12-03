@@ -19,7 +19,7 @@ export function CopyRegButton({ regCode }: { regCode: string }) {
     <button
       type="button"
       onClick={handleCopy}
-      className="min-h-[44px] rounded-xl border border-indigo-200 bg-white px-4 py-2 text-xs font-semibold text-indigo-700 transition-colors hover:bg-indigo-50 dark:border-indigo-800 dark:bg-zinc-900 dark:text-indigo-300 dark:hover:bg-indigo-950"
+      className="min-h-[44px] rounded-xl border border-[#F2C6CB] bg-white px-4 py-2 text-xs font-semibold text-[#A90011] transition-colors hover:bg-[#FDF2F3]"
     >
       {copied ? "Copied!" : "Copy Number"}
     </button>

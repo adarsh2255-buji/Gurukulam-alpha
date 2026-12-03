@@ -59,7 +59,7 @@ export function CreateExamForm({
         <button
           type="submit"
           disabled={isPending}
-          className="min-h-[48px] rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+          className="min-h-[48px] rounded-xl bg-[#A90011] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#8A000E] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isPending
             ? "Creating Exam & Participation Records..."

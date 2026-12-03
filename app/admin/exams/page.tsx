@@ -64,7 +64,7 @@ async function AdminExamsContent() {
           </p>
           <Link
             href="/admin/exams/new"
-            className="inline-flex min-h-[44px] items-center rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-indigo-700"
+            className="inline-flex min-h-[44px] items-center rounded-xl bg-[#A90011] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#8A000E]"
           >
             + Create Exam
           </Link>

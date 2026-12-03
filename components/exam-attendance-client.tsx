@@ -162,7 +162,7 @@ export function ExamAttendanceClient({
 
         <Link
           href={`/admin/exams/${examId}/marks`}
-          className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-sm font-semibold text-indigo-700 transition-colors hover:bg-indigo-100 dark:border-indigo-900 dark:bg-indigo-950/50 dark:text-indigo-300"
+          className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#F2C6CB] bg-[#FDF2F3] px-4 py-2.5 text-sm font-semibold text-[#A90011] transition-colors hover:bg-[#F9DDE0]"
         >
           Go to Marks Entry →
         </Link>
@@ -181,7 +181,7 @@ export function ExamAttendanceClient({
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search student name or GKM01..."
-          className="min-h-[44px] w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-base text-zinc-900 placeholder:text-zinc-400 focus:border-indigo-600 focus:outline-none sm:w-72 sm:text-sm dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+          className="min-h-[44px] w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-base text-zinc-900 placeholder:text-zinc-400 focus:border-[#A90011] focus:outline-none sm:w-72 sm:text-sm"
         />
 
         <div className="flex gap-1.5 overflow-x-auto rounded-xl bg-zinc-100 p-1 dark:bg-zinc-800">
@@ -223,7 +223,7 @@ export function ExamAttendanceClient({
           </p>
           <Link
             href={`/admin/exams/${examId}`}
-            className="mt-4 inline-flex min-h-[44px] items-center rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white"
+            className="mt-4 inline-flex min-h-[44px] items-center rounded-xl bg-[#A90011] px-4 py-2 text-sm font-semibold text-white"
           >
             Assign Students →
           </Link>
@@ -255,7 +255,7 @@ export function ExamAttendanceClient({
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <span className="font-mono text-xs font-bold text-indigo-700 dark:text-indigo-300">
+                    <span className="font-mono text-xs font-bold text-[#A90011]">
                       {item.studentCode}
                     </span>
                     <p className="mt-0.5 truncate text-base font-semibold text-zinc-950 dark:text-zinc-50">
@@ -321,7 +321,7 @@ export function ExamAttendanceClient({
               type="button"
               disabled={isPending}
               onClick={handleSaveAttendance}
-              className="min-h-[48px] rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 disabled:opacity-50"
+              className="min-h-[48px] rounded-xl bg-[#A90011] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#8A000E] disabled:opacity-50"
             >
               {isPending ? "Saving..." : "Save Attendance"}
             </button>

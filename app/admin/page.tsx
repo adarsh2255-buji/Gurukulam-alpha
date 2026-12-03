@@ -82,7 +82,7 @@ async function AdminHomeContent() {
 
         <Link
           href="/admin/exams"
-          className="rounded-2xl border border-zinc-200 bg-white p-4 transition-colors hover:border-indigo-300 dark:border-zinc-800 dark:bg-zinc-900"
+          className="rounded-2xl border border-zinc-200 bg-white p-4 transition-colors hover:border-[#F2C6CB]"
         >
           <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
             Recent Exams
@@ -94,9 +94,9 @@ async function AdminHomeContent() {
 
         <Link
           href="/admin/exams/new"
-          className="flex flex-col justify-between rounded-2xl bg-indigo-600 p-4 text-white transition-colors hover:bg-indigo-700"
+          className="flex flex-col justify-between rounded-2xl bg-[#A90011] p-4 text-white transition-colors hover:bg-[#8A000E]"
         >
-          <span className="text-xs font-medium text-indigo-100">
+          <span className="text-xs font-medium text-white/80">
             Quick Action
           </span>
           <span className="mt-1 text-base font-bold">+ Create Exam</span>
@@ -125,7 +125,7 @@ async function AdminHomeContent() {
           </h2>
           <Link
             href="/admin/exams"
-            className="inline-flex min-h-[44px] items-center text-sm font-semibold text-indigo-600 dark:text-indigo-400"
+            className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#A90011] hover:text-[#8A000E]"
           >
             View All →
           </Link>
@@ -138,7 +138,7 @@ async function AdminHomeContent() {
             </p>
             <Link
               href="/admin/exams/new"
-              className="mt-4 inline-flex min-h-[44px] items-center rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white"
+              className="mt-4 inline-flex min-h-[44px] items-center rounded-xl bg-[#A90011] px-4 py-2 text-sm font-semibold text-white hover:bg-[#8A000E]"
             >
               + Create First Exam
             </Link>
@@ -186,7 +186,7 @@ async function AdminHomeContent() {
                     </Link>
                     <Link
                       href={`/admin/exams/${exam.id}/marks`}
-                      className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-indigo-600 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-700"
+                      className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#A90011] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#8A000E]"
                     >
                       Enter Marks
                     </Link>

@@ -159,11 +159,11 @@ export function ExamMarksClient({
     <div className="space-y-4 pb-24 md:pb-6">
       {/* Compact stats */}
       <div className="grid grid-cols-3 gap-2.5">
-        <div className="rounded-2xl border border-indigo-200 bg-indigo-50/70 p-3 text-center dark:border-indigo-900/60 dark:bg-indigo-950/30">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-indigo-800 dark:text-indigo-300">
+        <div className="rounded-2xl border border-[#F2C6CB] bg-[#FDF2F3] p-3 text-center">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-[#A90011]">
             Entered
           </p>
-          <p className="mt-0.5 text-xl font-bold text-indigo-950 dark:text-indigo-100">
+          <p className="mt-0.5 text-xl font-bold text-[#7A000C]">
             {enteredCount}
           </p>
         </div>
@@ -214,7 +214,7 @@ export function ExamMarksClient({
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search student name or GKM01..."
-          className="min-h-[44px] w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-base text-zinc-900 placeholder:text-zinc-400 focus:border-indigo-600 focus:outline-none sm:w-72 sm:text-sm dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+          className="min-h-[44px] w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-base text-zinc-900 placeholder:text-zinc-400 focus:border-[#A90011] focus:outline-none sm:w-72 sm:text-sm"
         />
 
         <div className="flex gap-1.5 overflow-x-auto rounded-xl bg-zinc-100 p-1 dark:bg-zinc-800">
@@ -256,7 +256,7 @@ export function ExamMarksClient({
           </p>
           <Link
             href={`/admin/exams/${examId}`}
-            className="mt-4 inline-flex min-h-[44px] items-center rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white"
+            className="mt-4 inline-flex min-h-[44px] items-center rounded-xl bg-[#A90011] px-4 py-2 text-sm font-semibold text-white"
           >
             Assign Students →
           </Link>
@@ -299,7 +299,7 @@ export function ExamMarksClient({
             const markBadgeClass = isAbsent
               ? "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400"
               : isEntered
-                ? "bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300"
+                ? "border border-[#F2C6CB] bg-[#FDF2F3] text-[#A90011]"
                 : "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300";
 
             return (
@@ -309,7 +309,7 @@ export function ExamMarksClient({
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <span className="font-mono text-xs font-bold text-indigo-700 dark:text-indigo-300">
+                    <span className="font-mono text-xs font-bold text-[#A90011]">
                       {item.studentCode}
                     </span>
                     <p className="mt-0.5 truncate text-base font-semibold text-zinc-950 dark:text-zinc-50">
@@ -362,7 +362,7 @@ export function ExamMarksClient({
                         className={`min-h-[48px] w-full rounded-xl border bg-white px-4 py-2 text-base font-semibold text-zinc-950 placeholder:font-normal placeholder:text-zinc-400 focus:outline-none focus:ring-2 dark:bg-zinc-950 dark:text-zinc-50 ${
                           isInvalid
                             ? "border-red-500 focus:border-red-600 focus:ring-red-500/20"
-                            : "border-zinc-300 focus:border-indigo-600 focus:ring-indigo-600/20 dark:border-zinc-700"
+                            : "border-zinc-300 focus:border-[#A90011] focus:ring-[#A90011]/20"
                         }`}
                       />
                       <span className="shrink-0 text-sm font-semibold text-zinc-500 dark:text-zinc-400">
@@ -410,7 +410,7 @@ export function ExamMarksClient({
               type="button"
               disabled={isPending}
               onClick={handleSaveDraft}
-              className="min-h-[48px] rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 disabled:opacity-50"
+              className="min-h-[48px] rounded-xl bg-[#A90011] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#8A000E] disabled:opacity-50"
             >
               {isPending ? "Saving Draft..." : "Save Draft"}
             </button>

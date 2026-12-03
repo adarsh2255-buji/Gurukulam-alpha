@@ -101,7 +101,7 @@ export function ExamParticipantsManager({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Filter assigned students..."
-            className="min-h-[44px] w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-indigo-600 focus:outline-none sm:w-64 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+            className="min-h-[44px] w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-base text-zinc-900 placeholder:text-zinc-400 focus:border-[#A90011] focus:outline-none sm:w-64 sm:text-sm"
           />
         </div>
 
@@ -140,7 +140,7 @@ export function ExamParticipantsManager({
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <span className="font-mono text-xs font-bold text-indigo-700 dark:text-indigo-300">
+                      <span className="font-mono text-xs font-bold text-[#A90011]">
                         {p.student_code}
                       </span>
                       <p className="mt-0.5 truncate text-sm font-semibold text-zinc-950 dark:text-zinc-50">
@@ -209,7 +209,7 @@ export function ExamParticipantsManager({
                       key={p.id}
                       className="hover:bg-zinc-50/70 dark:hover:bg-zinc-800/40"
                     >
-                      <td className="px-4 py-3 font-mono font-semibold text-indigo-700 dark:text-indigo-300">
+                      <td className="px-4 py-3 font-mono font-semibold text-[#A90011]">
                         {p.student_code}
                       </td>
                       <td className="px-4 py-3 font-medium text-zinc-900 dark:text-zinc-100">
@@ -284,7 +284,7 @@ export function ExamParticipantsManager({
               <button
                 type="submit"
                 disabled={isAdding}
-                className="min-h-[48px] w-full rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                className="min-h-[48px] w-full rounded-xl bg-[#A90011] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#8A000E] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
               >
                 {isAdding ? "Assigning Students..." : "Assign Selected Students"}
               </button>

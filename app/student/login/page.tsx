@@ -36,7 +36,7 @@ async function StudentLoginCard({
         <span>Not registered yet?</span>
         <Link
           href="/"
-          className="font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
+          className="font-semibold text-[#A90011] hover:text-[#8A000E]"
         >
           Register here →
         </Link>

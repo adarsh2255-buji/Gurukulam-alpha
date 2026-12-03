@@ -78,7 +78,7 @@ async function ExamAttendanceContent({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Link
           href={`/admin/exams/${exam.id}`}
-          className="inline-flex min-h-[44px] items-center text-sm font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
+          className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#A90011] hover:text-[#8A000E]"
         >
           ← Back to Exam
         </Link>
