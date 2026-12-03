@@ -18,8 +18,8 @@ export function AnalyticsCalculationNote({
           <strong>{scope === "admin" ? "Class & Subject Averages:" : "Overall & Subject Averages:"}</strong>{" "}
           Calculated using <strong>published results</strong> for{" "}
           <strong>attended (Present)</strong> examinations only. Absent
-          records, cancelled exams, future exams, and unpublished marks are
-          excluded.
+          records, cancelled exams, unheld future exams, and unpublished marks
+          are excluded.
         </li>
         <li>
           <strong>Corrected Results:</strong> Whenever published results are
@@ -29,7 +29,7 @@ export function AnalyticsCalculationNote({
         <li>
           <strong>Attendance Percentage:</strong>{" "}
           <code>(Present Exams ÷ Recorded Assigned Exams) × 100</code>,
-          excluding future and cancelled examinations.
+          excluding cancelled and unheld future examinations.
         </li>
       </ul>
     </section>

@@ -140,9 +140,13 @@ export function computeStudentAnalytics(
   > & { term?: string | null })[],
   todayIso: string = getTodayIsoDate()
 ): StudentAnalyticsSummary {
-  // Exclude cancelled and future exams from attendance calculations
+  // Exclude cancelled and uncompleted future exams from attendance calculations
   const eligibleAttendanceExams = assignedExams.filter(
-    (e) => e.status !== "Cancelled" && e.exam_date <= todayIso
+    (e) =>
+      e.status !== "Cancelled" &&
+      (e.status === "Results Published" ||
+        e.status === "Completed" ||
+        e.exam_date <= todayIso)
   );
 
   const presentCount = eligibleAttendanceExams.filter(
@@ -157,10 +161,10 @@ export function computeStudentAnalytics(
       ? roundOneDecimal((presentCount / recordedAttendanceCount) * 100)
       : null;
 
-  // Exclude future exams (published results RPC already filters Results Published & assigned)
-  const validPublished = publishedResults
-    .filter((r) => r.exam_date <= todayIso)
-    .sort((a, b) => a.exam_date.localeCompare(b.exam_date));
+  // Published results RPC already guarantees status === 'Results Published' and assigned student
+  const validPublished = [...publishedResults].sort((a, b) =>
+    a.exam_date.localeCompare(b.exam_date)
+  );
 
   const trendPoints: PerformanceTrendPoint[] = [];
   const passFailHistory: PassFailHistoryItem[] = [];
@@ -434,9 +438,9 @@ export function computeAdminClassAnalytics(
     marks.map((m) => [`${m.exam_id}:${m.student_id}`, m.marks_obtained])
   );
 
-  // Published non-future exams
+  // All published exams (Results Published excludes Cancelled & Scheduled future exams)
   const publishedExams = exams
-    .filter((e) => e.status === "Results Published" && e.exam_date <= todayIso)
+    .filter((e) => e.status === "Results Published")
     .sort((a, b) => a.exam_date.localeCompare(b.exam_date));
 
   const classTrend: ClassTrendPoint[] = [];
