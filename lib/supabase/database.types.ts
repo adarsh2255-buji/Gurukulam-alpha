@@ -311,6 +311,8 @@ export type Database = {
           grade_level: string | null
           id: string
           is_active: boolean
+          parent_contact: string | null
+          parent_name: string | null
           student_code: string
           updated_at: string
         }
@@ -327,6 +329,8 @@ export type Database = {
           grade_level?: string | null
           id?: string
           is_active?: boolean
+          parent_contact?: string | null
+          parent_name?: string | null
           student_code: string
           updated_at?: string
         }
@@ -342,6 +346,8 @@ export type Database = {
           grade_level?: string | null
           id?: string
           is_active?: boolean
+          parent_contact?: string | null
+          parent_name?: string | null
           student_code?: string
           updated_at?: string
         }
@@ -399,6 +405,66 @@ export type Database = {
           p_total_marks: number
         }
         Returns: string
+      }
+      get_student_assigned_exams: {
+        Args: { p_date_of_birth: string; p_student_code: string }
+        Returns: {
+          chapter: string
+          duration_minutes: number
+          exam_date: string
+          exam_id: string
+          instructions: string
+          participation_status: string
+          pass_marks: number
+          results_published_at: string
+          start_time: string
+          status: string
+          subject: string
+          title: string
+          topics: string
+          total_marks: number
+        }[]
+      }
+      get_student_profile_details: {
+        Args: { p_date_of_birth: string; p_student_code: string }
+        Returns: {
+          approval_status: string
+          approved_at: string
+          created_at: string
+          date_of_birth: string
+          email: string
+          full_name: string
+          grade_level: string
+          id: string
+          is_active: boolean
+          parent_contact: string
+          parent_name: string
+          student_code: string
+        }[]
+      }
+      get_student_published_result_details: {
+        Args: {
+          p_date_of_birth: string
+          p_exam_id?: string
+          p_student_code: string
+        }
+        Returns: {
+          chapter: string
+          duration_minutes: number
+          exam_date: string
+          exam_id: string
+          marks_obtained: number
+          participation_status: string
+          pass_marks: number
+          passed: boolean
+          remarks: string
+          results_published_at: string
+          start_time: string
+          subject: string
+          title: string
+          topics: string
+          total_marks: number
+        }[]
       }
       get_student_published_results: {
         Args: { p_date_of_birth: string; p_student_code: string }

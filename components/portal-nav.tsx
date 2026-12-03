@@ -13,7 +13,7 @@ type PortalNavProps =
     }
   | {
       mode: "student";
-      active?: "dashboard";
+      active?: "home" | "exams" | "results" | "profile";
     };
 
 export function PortalNav(props: PortalNavProps) {
@@ -100,22 +100,51 @@ export function PortalNav(props: PortalNavProps) {
               </nav>
             </>
           ) : mode === "student" ? (
-            <nav className="flex items-center gap-2">
-              <Link
-                href="/student/dashboard"
-                className={linkClass(active === "dashboard")}
-              >
-                Dashboard
-              </Link>
-              <form action={studentLogoutAction}>
+            <>
+              <form action={studentLogoutAction} className="md:hidden">
                 <button
                   type="submit"
-                  className="inline-flex min-h-[44px] items-center rounded-xl border border-white/35 px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-white/15"
+                  className="inline-flex min-h-[44px] items-center rounded-xl border border-white/35 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/15"
                 >
                   Sign Out
                 </button>
               </form>
-            </nav>
+
+              <nav className="hidden items-center gap-1.5 md:flex">
+                <Link
+                  href="/student/dashboard"
+                  className={linkClass(active === "home")}
+                >
+                  Home
+                </Link>
+                <Link
+                  href="/student/exams"
+                  className={linkClass(active === "exams")}
+                >
+                  My Examinations
+                </Link>
+                <Link
+                  href="/student/results"
+                  className={linkClass(active === "results")}
+                >
+                  My Results
+                </Link>
+                <Link
+                  href="/student/profile"
+                  className={linkClass(active === "profile")}
+                >
+                  My Profile
+                </Link>
+                <form action={studentLogoutAction}>
+                  <button
+                    type="submit"
+                    className="ml-1 inline-flex min-h-[44px] items-center rounded-xl border border-white/35 px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-white/15"
+                  >
+                    Sign Out
+                  </button>
+                </form>
+              </nav>
+            </>
           ) : (
             <nav className="flex flex-wrap items-center gap-1.5">
               <Link href="/" className={linkClass(active === "register")}>
@@ -249,6 +278,127 @@ export function PortalNav(props: PortalNavProps) {
                 <circle cx="12" cy="19" r="1.5" fill="currentColor" />
               </svg>
               <span>More</span>
+            </Link>
+          </div>
+        </nav>
+      ) : null}
+
+      {mode === "student" ? (
+        <nav
+          aria-label="Student mobile navigation"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-zinc-200 bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(0,0,0,0.06)] md:hidden"
+        >
+          <div className="grid grid-cols-4">
+            <Link
+              href="/student/dashboard"
+              className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] font-semibold transition-colors ${
+                active === "home"
+                  ? "bg-[#FDF2F3] text-[#A90011]"
+                  : "text-zinc-500 hover:text-zinc-900"
+              }`}
+            >
+              {active === "home" ? (
+                <span className="absolute inset-x-3 top-0 h-0.5 rounded-full bg-[#A90011]" />
+              ) : null}
+              <svg
+                className="h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"
+                />
+              </svg>
+              <span>Home</span>
+            </Link>
+
+            <Link
+              href="/student/exams"
+              className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] font-semibold transition-colors ${
+                active === "exams"
+                  ? "bg-[#FDF2F3] text-[#A90011]"
+                  : "text-zinc-500 hover:text-zinc-900"
+              }`}
+            >
+              {active === "exams" ? (
+                <span className="absolute inset-x-3 top-0 h-0.5 rounded-full bg-[#A90011]" />
+              ) : null}
+              <svg
+                className="h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2Z"
+                />
+              </svg>
+              <span>My Exams</span>
+            </Link>
+
+            <Link
+              href="/student/results"
+              className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] font-semibold transition-colors ${
+                active === "results"
+                  ? "bg-[#FDF2F3] text-[#A90011]"
+                  : "text-zinc-500 hover:text-zinc-900"
+              }`}
+            >
+              {active === "results" ? (
+                <span className="absolute inset-x-3 top-0 h-0.5 rounded-full bg-[#A90011]" />
+              ) : null}
+              <svg
+                className="h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                />
+              </svg>
+              <span>My Results</span>
+            </Link>
+
+            <Link
+              href="/student/profile"
+              className={`relative flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] font-semibold transition-colors ${
+                active === "profile"
+                  ? "bg-[#FDF2F3] text-[#A90011]"
+                  : "text-zinc-500 hover:text-zinc-900"
+              }`}
+            >
+              {active === "profile" ? (
+                <span className="absolute inset-x-3 top-0 h-0.5 rounded-full bg-[#A90011]" />
+              ) : null}
+              <svg
+                className="h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m8-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"
+                />
+              </svg>
+              <span>My Profile</span>
             </Link>
           </div>
         </nav>

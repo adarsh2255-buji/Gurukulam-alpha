@@ -54,6 +54,8 @@ create table if not exists public.students (
   date_of_birth date not null,
   email text unique,
   grade_level text,
+  parent_name text,
+  parent_contact text,
   is_active boolean not null default true,
   approval_status text not null default 'pending'
     check (approval_status in ('pending', 'approved', 'rejected')),
