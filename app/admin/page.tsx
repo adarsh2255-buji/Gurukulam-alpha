@@ -118,6 +118,24 @@ async function AdminHomeContent() {
         </div>
       ) : null}
 
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#F2C6CB] bg-white p-5 shadow-sm">
+        <div className="space-y-1">
+          <h2 className="text-base font-bold text-zinc-950">
+            Class & Student Analytics
+          </h2>
+          <p className="text-xs text-zinc-600">
+            Review class averages, subject performance, trends, and students
+            needing attention.
+          </p>
+        </div>
+        <Link
+          href="/admin/analytics"
+          className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-[#A90011] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#8A000E] sm:w-auto"
+        >
+          Open Analytics →
+        </Link>
+      </section>
+
       <section className="space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="text-base font-semibold text-zinc-950 dark:text-zinc-50">

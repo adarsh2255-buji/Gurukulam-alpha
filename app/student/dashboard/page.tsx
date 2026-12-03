@@ -7,9 +7,9 @@ import {
   formatTimeDisplay,
   getExamStatusBadgeClass,
 } from "@/lib/exams/constants";
+import { computeStudentAnalytics } from "@/lib/analytics/performance";
 import {
   computeExamPercentage,
-  computeStudentDashboardStats,
   fetchStudentAssignedExams,
   fetchStudentPublishedResults,
   splitAssignedExams,
@@ -27,7 +27,7 @@ async function StudentHomeContent() {
     fetchStudentPublishedResults(student),
   ]);
 
-  const stats = computeStudentDashboardStats(assignedExams, publishedResults);
+  const analytics = computeStudentAnalytics(assignedExams, publishedResults);
   const { upcomingExams } = splitAssignedExams(assignedExams);
   const recentUpcoming = upcomingExams.slice(0, 3);
   const recentResults = publishedResults.slice(0, 3);
@@ -60,19 +60,19 @@ async function StudentHomeContent() {
         >
           <p className="text-xs font-medium text-zinc-500">Assigned Exams</p>
           <p className="mt-1 text-2xl font-bold text-zinc-950">
-            {stats.totalAssignedExams}
+            {assignedExams.length}
           </p>
           <p className="mt-1 text-[11px] text-zinc-400">Tap to view schedule</p>
         </Link>
 
         <Link
-          href="/student/results"
+          href="/student/performance"
           className="rounded-2xl border border-[#F2C6CB] bg-[#FDF2F3] p-4 shadow-sm transition-colors hover:border-[#A90011]"
         >
           <p className="text-xs font-medium text-[#A90011]">Average %</p>
           <p className="mt-1 text-2xl font-bold text-[#7A000C]">
-            {stats.averagePercentage !== null
-              ? `${stats.averagePercentage}%`
+            {analytics.overallAverage !== null
+              ? `${analytics.overallAverage}%`
               : "—"}
           </p>
           <p className="mt-1 text-[11px] text-[#A90011]/80">
@@ -81,12 +81,12 @@ async function StudentHomeContent() {
         </Link>
 
         <Link
-          href="/student/results"
+          href="/student/performance"
           className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 shadow-sm transition-colors hover:border-emerald-300"
         >
           <p className="text-xs font-medium text-emerald-800">Passed Exams</p>
           <p className="mt-1 text-2xl font-bold text-emerald-950">
-            {stats.passedCount}
+            {analytics.passedCount}
           </p>
           <p className="mt-1 text-[11px] text-emerald-700">
             From published results
@@ -94,20 +94,39 @@ async function StudentHomeContent() {
         </Link>
 
         <Link
-          href="/student/exams"
+          href="/student/performance"
           className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm transition-colors hover:border-[#F2C6CB]"
         >
           <p className="text-xs font-medium text-zinc-500">Attendance %</p>
           <p className="mt-1 text-2xl font-bold text-zinc-950">
-            {stats.attendancePercentage !== null
-              ? `${stats.attendancePercentage}%`
+            {analytics.attendancePercentage !== null
+              ? `${analytics.attendancePercentage}%`
               : "—"}
           </p>
           <p className="mt-1 text-[11px] text-zinc-400">
-            {stats.markedAttendanceCount > 0
-              ? `${stats.presentCount}/${stats.markedAttendanceCount} attended`
+            {analytics.recordedAttendanceCount > 0
+              ? `${analytics.presentCount}/${analytics.recordedAttendanceCount} attended`
               : "Not recorded yet"}
           </p>
+        </Link>
+      </section>
+
+      {/* My Performance Shortcut Section */}
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#F2C6CB] bg-white p-5 shadow-sm">
+        <div className="space-y-1">
+          <h2 className="text-base font-bold text-zinc-950">
+            My Performance Analytics
+          </h2>
+          <p className="text-xs text-zinc-600">
+            View subject-wise averages, progress trends, highest/lowest
+            scores, and pass/fail insights.
+          </p>
+        </div>
+        <Link
+          href="/student/performance"
+          className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-[#A90011] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#8A000E] sm:w-auto"
+        >
+          Open My Performance →
         </Link>
       </section>
 

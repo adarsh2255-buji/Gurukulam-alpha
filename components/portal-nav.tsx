@@ -84,6 +84,12 @@ export function PortalNav(props: PortalNavProps) {
                   Students
                 </Link>
                 <Link
+                  href="/admin/analytics"
+                  className={linkClass(false)}
+                >
+                  Analytics
+                </Link>
+                <Link
                   href="/admin/more"
                   className={linkClass(active === "more")}
                 >

@@ -14,6 +14,11 @@ async function AdminMoreContent() {
 
   const menuItems = [
     {
+      href: "/admin/analytics",
+      title: "Performance Analytics",
+      description: "Class averages, trends, and students needing attention",
+    },
+    {
       href: "/admin/exams/new",
       title: "Create New Examination",
       description: "Schedule an exam and assign approved students",
