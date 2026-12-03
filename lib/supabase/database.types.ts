@@ -36,6 +36,68 @@ export type Database = {
         }
         Relationships: []
       }
+      exam_mark_history: {
+        Row: {
+          exam_id: string
+          exam_mark_id: string | null
+          id: string
+          modified_at: string
+          modified_by: string
+          modified_by_email: string | null
+          new_marks: number | null
+          previous_marks: number | null
+          reason: string
+          student_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          exam_id: string
+          exam_mark_id?: string | null
+          id?: string
+          modified_at?: string
+          modified_by?: string
+          modified_by_email?: string | null
+          new_marks?: number | null
+          previous_marks?: number | null
+          reason: string
+          student_id: string
+        }
+        Update: {
+          exam_id?: string
+          exam_mark_id?: string | null
+          id?: string
+          modified_at?: string
+          modified_by?: string
+          modified_by_email?: string | null
+          new_marks?: number | null
+          previous_marks?: number | null
+          reason?: string
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exam_mark_history_exam_id_fkey"
+            columns: ["exam_id"]
+            isOneToOne: false
+            referencedRelation: "exams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exam_mark_history_exam_mark_id_fkey"
+            columns: ["exam_mark_id"]
+            isOneToOne: false
+            referencedRelation: "exam_marks"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exam_mark_history_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       exam_marks: {
         Row: {
           created_at: string
@@ -165,9 +227,15 @@ export type Database = {
           created_by: string
           duration_minutes: number
           exam_date: string
+          has_published_before: boolean
           id: string
           instructions: string | null
           pass_marks: number
+          reopen_reason: string | null
+          results_published_at: string | null
+          results_published_by: string | null
+          results_reopened_at: string | null
+          results_reopened_by: string | null
           start_time: string
           status: string
           subject: string
@@ -185,9 +253,15 @@ export type Database = {
           created_by?: string
           duration_minutes: number
           exam_date: string
+          has_published_before?: boolean
           id?: string
           instructions?: string | null
           pass_marks: number
+          reopen_reason?: string | null
+          results_published_at?: string | null
+          results_published_by?: string | null
+          results_reopened_at?: string | null
+          results_reopened_by?: string | null
           start_time: string
           status?: string
           subject: string
@@ -204,9 +278,15 @@ export type Database = {
           created_by?: string
           duration_minutes?: number
           exam_date?: string
+          has_published_before?: boolean
           id?: string
           instructions?: string | null
           pass_marks?: number
+          reopen_reason?: string | null
+          results_published_at?: string | null
+          results_published_by?: string | null
+          results_reopened_at?: string | null
+          results_reopened_by?: string | null
           start_time?: string
           status?: string
           subject?: string
@@ -319,6 +399,21 @@ export type Database = {
           p_total_marks: number
         }
         Returns: string
+      }
+      get_student_published_results: {
+        Args: { p_date_of_birth: string; p_student_code: string }
+        Returns: {
+          exam_date: string
+          exam_id: string
+          marks_obtained: number
+          participation_status: string
+          pass_marks: number
+          passed: boolean
+          results_published_at: string
+          subject: string
+          title: string
+          total_marks: number
+        }[]
       }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       register_student: {

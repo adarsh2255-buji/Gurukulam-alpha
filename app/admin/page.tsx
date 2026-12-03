@@ -177,7 +177,7 @@ async function AdminHomeContent() {
                     </span>
                   </div>
 
-                  <div className="mt-4 grid grid-cols-3 gap-2">
+                  <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
                     <Link
                       href={`/admin/exams/${exam.id}/attendance`}
                       className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-700"
@@ -186,13 +186,19 @@ async function AdminHomeContent() {
                     </Link>
                     <Link
                       href={`/admin/exams/${exam.id}/marks`}
-                      className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#A90011] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#8A000E]"
+                      className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[#F2C6CB] bg-[#FDF2F3] px-3 py-2 text-xs font-semibold text-[#A90011] transition-colors hover:bg-[#F9DDE0]"
                     >
                       Enter Marks
                     </Link>
                     <Link
+                      href={`/admin/exams/${exam.id}/results`}
+                      className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#A90011] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#8A000E]"
+                    >
+                      Review Results
+                    </Link>
+                    <Link
                       href={`/admin/exams/${exam.id}`}
-                      className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-zinc-300 px-3 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                      className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-zinc-300 px-3 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-100"
                     >
                       Details
                     </Link>

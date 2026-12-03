@@ -114,6 +114,26 @@ export async function updateExamAction(
   } = parsed.data;
 
   const supabase = await createClient();
+  const { data: existingExam, error: fetchError } = await supabase
+    .from("exams")
+    .select("id, status")
+    .eq("id", examId)
+    .maybeSingle();
+
+  if (fetchError || !existingExam) {
+    return { error: "Examination not found." };
+  }
+
+  if (
+    status === "Results Published" &&
+    existingExam.status !== "Results Published"
+  ) {
+    return {
+      error:
+        "Use Review Results to validate and publish examination results.",
+    };
+  }
+
   const { error } = await supabase
     .from("exams")
     .update({

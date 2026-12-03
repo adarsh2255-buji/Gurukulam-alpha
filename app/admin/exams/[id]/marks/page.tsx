@@ -31,7 +31,7 @@ async function ExamMarksContent({
   ] = await Promise.all([
     supabase
       .from("exams")
-      .select("id, title, subject, total_marks, pass_marks, status")
+      .select("id, title, subject, total_marks, pass_marks, status, has_published_before")
       .eq("id", id)
       .maybeSingle(),
     supabase
@@ -95,12 +95,20 @@ async function ExamMarksContent({
         >
           ← Back to Exam
         </Link>
-        <Link
-          href={`/admin/exams/${exam.id}/attendance`}
-          className="inline-flex min-h-[44px] items-center text-sm font-semibold text-emerald-700 hover:text-emerald-800 dark:text-emerald-400"
-        >
-          Attendance →
-        </Link>
+        <div className="flex items-center gap-3">
+          <Link
+            href={`/admin/exams/${exam.id}/attendance`}
+            className="inline-flex min-h-[44px] items-center text-sm font-semibold text-emerald-700 hover:text-emerald-800"
+          >
+            Attendance
+          </Link>
+          <Link
+            href={`/admin/exams/${exam.id}/results`}
+            className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#A90011] hover:text-[#8A000E]"
+          >
+            Review Results →
+          </Link>
+        </div>
       </div>
 
       <AdminHeader
@@ -112,6 +120,7 @@ async function ExamMarksContent({
       <ExamMarksClient
         examId={exam.id}
         examStatus={exam.status}
+        hasPublishedBefore={exam.has_published_before}
         totalMarks={exam.total_marks}
         passMarks={exam.pass_marks}
         initialItems={items}

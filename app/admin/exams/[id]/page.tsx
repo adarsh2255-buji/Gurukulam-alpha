@@ -120,8 +120,8 @@ async function ExamDetailContent({
         </div>
       </div>
 
-      {/* 1-tap Mobile-first shortcuts for Attendance & Marks Entry */}
-      <div className="grid grid-cols-2 gap-3">
+      {/* 1-tap Mobile-first shortcuts for Attendance, Marks Entry & Review Results */}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <Link
           href={`/admin/exams/${exam.id}/attendance`}
           className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-700"
@@ -130,9 +130,15 @@ async function ExamDetailContent({
         </Link>
         <Link
           href={`/admin/exams/${exam.id}/marks`}
-          className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[#A90011] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#8A000E]"
+          className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#F2C6CB] bg-[#FDF2F3] px-4 py-2.5 text-sm font-semibold text-[#A90011] transition-colors hover:bg-[#F9DDE0]"
         >
           Enter Marks
+        </Link>
+        <Link
+          href={`/admin/exams/${exam.id}/results`}
+          className="col-span-2 inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[#A90011] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#8A000E] sm:col-span-1"
+        >
+          Review Results
         </Link>
       </div>
 

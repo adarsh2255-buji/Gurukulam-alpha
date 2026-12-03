@@ -146,8 +146,19 @@ export function ExamFormFields({
           className={inputClass}
         >
           {EXAM_STATUSES.map((status) => (
-            <option key={status} value={status}>
+            <option
+              key={status}
+              value={status}
+              disabled={
+                status === "Results Published" &&
+                defaults?.status !== "Results Published"
+              }
+            >
               {status}
+              {status === "Results Published" &&
+              defaults?.status !== "Results Published"
+                ? " (Use Review Results)"
+                : ""}
             </option>
           ))}
         </select>

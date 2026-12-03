@@ -21,12 +21,14 @@ type FilterKey = "All" | "Pending" | "Entered" | "Present" | "Absent";
 export function ExamMarksClient({
   examId,
   examStatus,
+  hasPublishedBefore,
   totalMarks,
   passMarks,
   initialItems,
 }: {
   examId: string;
   examStatus: string;
+  hasPublishedBefore: boolean;
   totalMarks: number;
   passMarks: number;
   initialItems: MarksStudentItem[];
@@ -50,6 +52,8 @@ export function ExamMarksClient({
   const [isPending, startTransition] = useTransition();
 
   const isCancelled = examStatus === "Cancelled";
+  const isPublishedLocked =
+    examStatus === "Results Published" || hasPublishedBefore;
 
   const enteredCount = initialItems.filter((item) => {
     if (item.attendanceStatus === "Absent") return false;
@@ -202,8 +206,24 @@ export function ExamMarksClient({
       ) : null}
 
       {isCancelled ? (
-        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300">
+        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           This examination is Cancelled. Marks entry is disabled.
+        </div>
+      ) : null}
+
+      {isPublishedLocked ? (
+        <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-[#F2C6CB] bg-[#FDF2F3] px-4 py-3 text-xs text-[#7A000C]">
+          <span>
+            {examStatus === "Results Published"
+              ? "Results are published. Reopen results in Review Results before making corrections."
+              : "Results were reopened after publishing. Edit marks with a required reason in Review Results."}
+          </span>
+          <Link
+            href={`/admin/exams/${examId}/results`}
+            className="inline-flex min-h-[36px] items-center rounded-lg bg-[#A90011] px-3 py-1.5 font-semibold text-white hover:bg-[#8A000E]"
+          >
+            Go to Review Results →
+          </Link>
         </div>
       ) : null}
 
@@ -353,7 +373,7 @@ export function ExamMarksClient({
                         min={0}
                         max={totalMarks}
                         step="0.5"
-                        disabled={isCancelled || isPending}
+                        disabled={isCancelled || isPublishedLocked || isPending}
                         value={rawVal}
                         onChange={(e) =>
                           handleMarkChange(item.participantId, e.target.value)
@@ -396,7 +416,7 @@ export function ExamMarksClient({
       )}
 
       {/* Sticky Save Draft bar near the bottom of the screen */}
-      {initialItems.length > 0 && !isCancelled ? (
+      {initialItems.length > 0 && !isCancelled && !isPublishedLocked ? (
         <div className="fixed inset-x-0 bottom-[56px] z-30 border-t border-zinc-200 bg-white/95 px-4 py-3 backdrop-blur md:sticky md:bottom-4 md:rounded-2xl md:border md:shadow-lg dark:border-zinc-800 dark:bg-zinc-950/95">
           <div className="mx-auto flex max-w-5xl items-center justify-between gap-3">
             <div className="text-xs text-zinc-600 dark:text-zinc-400">

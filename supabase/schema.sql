@@ -96,6 +96,12 @@ create table if not exists public.exams (
   instructions text,
   status text not null default 'Scheduled'
     check (status in ('Scheduled', 'Ongoing', 'Completed', 'Results Published', 'Cancelled')),
+  results_published_at timestamptz,
+  results_published_by uuid references auth.users(id) on delete set null,
+  results_reopened_at timestamptz,
+  results_reopened_by uuid references auth.users(id) on delete set null,
+  reopen_reason text,
+  has_published_before boolean not null default false,
   created_by uuid not null default auth.uid() references auth.users(id) on delete cascade,
   created_at timestamptz not null default timezone('utc', now()),
   updated_at timestamptz not null default timezone('utc', now()),
@@ -135,6 +141,20 @@ create table if not exists public.exam_marks (
   updated_at timestamptz not null default timezone('utc', now()),
   constraint exam_marks_unique_entry unique (student_id, subject_id, exam_id),
   constraint exam_marks_exam_student_unique unique (exam_id, student_id)
+);
+
+-- 7. Exam Mark Correction History
+create table if not exists public.exam_mark_history (
+  id uuid primary key default gen_random_uuid(),
+  exam_id uuid not null references public.exams(id) on delete cascade,
+  student_id uuid not null references public.students(id) on delete cascade,
+  exam_mark_id uuid references public.exam_marks(id) on delete set null,
+  previous_marks numeric(6, 2),
+  new_marks numeric(6, 2),
+  reason text not null check (length(btrim(reason)) > 0),
+  modified_by uuid not null default auth.uid() references auth.users(id) on delete set null,
+  modified_by_email text,
+  modified_at timestamptz not null default timezone('utc', now())
 );
 
 create trigger set_exam_marks_updated_at

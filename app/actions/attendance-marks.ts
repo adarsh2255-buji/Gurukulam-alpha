@@ -55,6 +55,12 @@ export async function saveAttendanceAction(
   if (exam.status === "Cancelled") {
     return { error: "Cannot update attendance for a cancelled examination." };
   }
+  if (exam.status === "Results Published") {
+    return {
+      error:
+        "Results are published. Reopen results from Review Results before updating attendance.",
+    };
+  }
 
   const validEntries = entries.filter(
     (e) =>
@@ -125,6 +131,12 @@ export async function markAllPresentAction(
   if (exam.status === "Cancelled") {
     return { error: "Cannot mark attendance for a cancelled examination." };
   }
+  if (exam.status === "Results Published") {
+    return {
+      error:
+        "Results are published. Reopen results from Review Results before updating attendance.",
+    };
+  }
 
   const { error } = await supabase
     .from("exam_participants")
@@ -161,7 +173,7 @@ export async function saveMarksDraftAction(
     await Promise.all([
       supabase
         .from("exams")
-        .select("id, total_marks, status")
+        .select("id, total_marks, status, has_published_before")
         .eq("id", examId)
         .maybeSingle(),
       supabase
@@ -175,6 +187,18 @@ export async function saveMarksDraftAction(
   }
   if (exam.status === "Cancelled") {
     return { error: "Cannot save marks for a cancelled examination." };
+  }
+  if (exam.status === "Results Published") {
+    return {
+      error:
+        "Results are published. Reopen results from Review Results before editing marks.",
+    };
+  }
+  if (exam.has_published_before) {
+    return {
+      error:
+        "This examination was previously published. Use Review Results to record a reason for mark corrections.",
+    };
   }
   if (pError) {
     return { error: pError.message };
